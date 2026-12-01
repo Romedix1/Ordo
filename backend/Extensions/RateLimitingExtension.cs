@@ -9,6 +9,7 @@ public static class RateLimitPolicies
     public const string Register = "Register";
     public const string Login = "Login";
     public const string PasswordReset = "PasswordReset";
+    public const string CreateBoard = "CreateBoard";
 }
 
 public static class RateLimitingExtenstions
@@ -21,28 +22,36 @@ public static class RateLimitingExtenstions
             options.AddPerIpPolicy(RateLimitPolicies.Register, permitLimit: 5);
             options.AddPerIpPolicy(RateLimitPolicies.Login, permitLimit: 5);
             options.AddPerIpPolicy(RateLimitPolicies.PasswordReset, permitLimit: 5);
+            options.AddPerIpPolicy(RateLimitPolicies.CreateBoard, permitLimit: 5);
 
             options.OnRejected = async (context, token) =>
             {
-                await context.HttpContext.Response.WriteAsJsonAsync(new
-                {
-                    title = "Too many requests. Please wait a minute and try again."
-                }, cancellationToken: token);
+                await context.HttpContext.Response.WriteAsJsonAsync(
+                    new { title = "Too many requests. Please wait a minute and try again." },
+                    cancellationToken: token
+                );
             };
         });
 
         return services;
     }
 
-    private static void AddPerIpPolicy(this RateLimiterOptions options, string Name, int permitLimit)
+    private static void AddPerIpPolicy(
+        this RateLimiterOptions options,
+        string Name,
+        int permitLimit
+    )
     {
-        options.AddPolicy(Name, httpContext => RateLimitPartition.GetFixedWindowLimiter(
-            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "anonymous",
-            factory: _ => new FixedWindowRateLimiterOptions
-            {
-                PermitLimit = permitLimit,
-                Window = TimeSpan.FromMinutes(1),
-                QueueLimit = 0
-            }));
+        options.AddPolicy(Name, httpContext =>
+            RateLimitPartition.GetFixedWindowLimiter(
+                partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "anonymous",
+                factory: _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = permitLimit,
+                    Window = TimeSpan.FromMinutes(1),
+                    QueueLimit = 0,
+                }
+            )
+        );
     }
 }

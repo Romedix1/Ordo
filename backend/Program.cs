@@ -91,5 +91,6 @@ app.MapChangePassword();
 app.MapGetUserDetails();
 app.MapRefreshAccessToken();
 app.MapLogoutUser();
+app.MapCreateBoard();
 
 app.Run();

@@ -1,6 +1,6 @@
 namespace Ordo.Api.Entities;
 
-public enum BadgeColor
+public enum AccentColor
 {
     Indigo,
     Amber,
