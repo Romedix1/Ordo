@@ -6,7 +6,7 @@ using Ordo.Api.Entities;
 
 namespace Ordo.Api.Endpoints;
 
-public record Request(string Title, string? Description, string? Color);
+public record CreateBoardRequest(string Title, string? Description, string? Color);
 
 public static class CreateBoard
 {
@@ -24,7 +24,7 @@ public static class CreateBoard
 
     private static async Task<IResult> Create(
         ClaimsPrincipal principal,
-        Request request,
+        CreateBoardRequest request,
         AppDbContext db,
         CancellationToken ct
     )

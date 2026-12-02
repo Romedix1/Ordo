@@ -93,5 +93,6 @@ app.MapRefreshAccessToken();
 app.MapLogoutUser();
 app.MapCreateBoard();
 app.MapGetBoards();
+app.MapDeleteBoard();
 
 app.Run();
