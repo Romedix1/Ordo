@@ -25,7 +25,7 @@ export const UserAction = () => {
     <div className="flex items-center gap-2">
       {user ? (
         <>
-          <Button variant="ghost">
+          <Button variant="ghost" className="px-2">
             <Bell />
           </Button>
 

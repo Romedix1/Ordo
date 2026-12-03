@@ -3,7 +3,7 @@
 import { EmailVerifiedFailed } from "@/app/(auth)/verify-email/_components/email-verified-failed";
 import { EmailVerifiedSuccess } from "@/app/(auth)/verify-email/_components/email-verified-success";
 import { CardContainer } from "@/app/_components/ui";
-import { verifyEmail } from "@/lib";
+import { verifyEmail } from "@/lib/auth";
 import { Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";

@@ -2,7 +2,7 @@
 
 import { Button } from "@/app/_components/ui";
 import { useCountdown } from "@/hooks";
-import { ApiError, resendConfirmationEmail } from "@/lib";
+import { ApiError, resendConfirmationEmail } from "@/lib/auth";
 import { useState } from "react";
 
 interface ResendButtonProps {

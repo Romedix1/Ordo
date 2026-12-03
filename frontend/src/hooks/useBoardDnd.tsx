@@ -1,6 +1,6 @@
 "use client";
 
-import { ColumnProps } from "@/app/_components/shared";
+import { ColumnProps } from "@/app/_components/shared/column";
 import {
   closestCorners,
   CollisionDetection,

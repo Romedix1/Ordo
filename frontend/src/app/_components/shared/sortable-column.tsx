@@ -1,6 +1,7 @@
 "use client";
 
-import { CardProps, Column } from "@/app/_components/shared";
+import { CardProps } from "@/app/_components/shared/card";
+import { Column } from "@/app/_components/shared/column";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 

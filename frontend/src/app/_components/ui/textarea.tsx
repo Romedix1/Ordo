@@ -4,19 +4,31 @@ import { cn } from "cn";
 interface TextAreaProps {
   id: string;
   label: string;
+  action?: React.ReactNode;
+  error?: string;
+  tip?: string;
 }
 
 export const Textarea = ({
   id,
   label,
+  action,
+  tip,
+  error,
   className,
   ...props
 }: React.ComponentProps<"textarea"> & TextAreaProps) => {
   return (
     <div className="flex w-full flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-foreground">
-        {label}
-      </label>
+      {label && (
+        <div className="flex items-center justify-between">
+          <label htmlFor={id} className="text-sm font-medium text-foreground">
+            {label}
+          </label>
+
+          <p className="text-xs text-muted-foreground">{action}</p>
+        </div>
+      )}
 
       <textarea
         id={id}
@@ -31,6 +43,13 @@ export const Textarea = ({
         )}
         {...props}
       />
+      {error && <p className="text-xs text-destructive">{error}</p>}
+
+      {tip && !error && (
+        <p className="text-muted-foreground text-xs" aria-describedby={id}>
+          {tip}
+        </p>
+      )}
     </div>
   );
 };

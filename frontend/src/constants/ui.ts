@@ -14,3 +14,12 @@ export const colorVariants: Record<BadgeColors, string> = {
   sky: "bg-label-sky text-label-sky-foreground",
   violet: "bg-label-violet text-label-violet-foreground",
 };
+
+export const colorHEX: Record<BadgeColors, string> = {
+  indigo: "#292b3e",
+  amber: "#3c331c",
+  red: "#3c2629",
+  green: "#20382b",
+  sky: "#1d323e",
+  violet: "#2f2a3f",
+};

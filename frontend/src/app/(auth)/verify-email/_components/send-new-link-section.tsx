@@ -2,8 +2,8 @@
 
 import { Button, Input } from "@/app/_components/ui";
 import { useCountdown } from "@/hooks";
-import { ApiError, resendConfirmationEmail } from "@/lib";
-import { ResendEmailSchema, ResendEmailValues } from "@/schemas";
+import { ApiError, resendConfirmationEmail } from "@/lib/auth";
+import { ResendEmailSchema, ResendEmailValues } from "@/schemas/resend-email";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 

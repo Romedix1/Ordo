@@ -127,7 +127,7 @@ export const GuestPage = () => {
 
       <div
         className={cn(
-          "pt-16 px-4 flex flex-col gap-14 pb-22",
+          "pt-16 px-4 flex flex-col gap-14",
           "sm:px-0 sm:pt-28 sm:gap-24",
         )}
       >

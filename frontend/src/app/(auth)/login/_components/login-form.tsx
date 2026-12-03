@@ -6,9 +6,9 @@ import { AuthShell } from "@/app/_components/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { LoginSchema, LoginValues } from "@/schemas/login";
-import { loginUser, ValidationError } from "@/lib";
 import Link from "next/link";
 import { useAuth } from "@/providers";
+import { loginUser, ValidationError } from "@/lib/auth";
 
 export const LoginForm = () => {
   const {

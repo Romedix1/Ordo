@@ -63,6 +63,8 @@
   --color-label-sky-foreground: var(--label-sky-text);
   --color-label-violet: var(--label-violet-bg);
   --color-label-violet-foreground: var(--label-violet-text);
+
+  --breakpoint-xs: 25rem;
 }
 
 :root,

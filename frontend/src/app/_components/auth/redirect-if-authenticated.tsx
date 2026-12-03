@@ -4,27 +4,31 @@ import { useAuth } from "@/providers";
 import { useRouter } from "next/navigation";
 import { ReactNode, useEffect } from "react";
 
-interface RedirectIfAuthenticatedProps {
+interface AuthGuardProps {
+  when: "authenticated" | "unauthenticated";
   to: string;
   children: ReactNode;
   fallback?: ReactNode;
 }
 
-export const RedirectIfAuthenticated = ({
+export const AuthGuard = ({
+  when,
   to,
   children,
   fallback = null,
-}: RedirectIfAuthenticatedProps) => {
+}: AuthGuardProps) => {
   const { user, loading } = useAuth();
   const router = useRouter();
 
+  const shouldRedirect = when === "authenticated" ? !!user : !user;
+
   useEffect(() => {
-    if (!loading && user) {
+    if (!loading && shouldRedirect) {
       router.replace(to);
     }
-  }, [loading, user, router, to]);
+  }, [loading, router, to, shouldRedirect]);
 
-  if (loading || user) {
+  if (loading || shouldRedirect) {
     return fallback;
   }
 
