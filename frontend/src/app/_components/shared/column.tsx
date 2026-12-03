@@ -1,4 +1,5 @@
-import { CardProps, SortableCard } from "@/app/_components/shared";
+import { CardProps } from "@/app/_components/shared/card";
+import { SortableCard } from "@/app/_components/shared/sortable-card";
 import { Button } from "@/app/_components/ui";
 import {
   SortableContext,

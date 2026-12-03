@@ -68,7 +68,7 @@ public static class RegisterUser
             return Results.ValidationProblem(errors);
         }
 
-        var colors = Enum.GetValues<BadgeColor>();
+        var colors = Enum.GetValues<AccentColor>();
 
         var user = new User
         {

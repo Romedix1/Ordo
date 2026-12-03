@@ -45,7 +45,7 @@ export const Avatar = ({ user, className }: AvatarProps) => {
   return (
     <div
       className={cn(
-        "p-2 rounded-full flex items-center justify-center text-xs font-medium",
+        "w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium",
         "select-none cursor-pointer",
         color,
       )}

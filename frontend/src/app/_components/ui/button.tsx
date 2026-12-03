@@ -12,7 +12,7 @@ export const buttonVariants = cva(
         ghost:
           "bg-transparent text-muted-foreground hover:bg-secondary/80 hover:text-foreground",
         destructive:
-          "bg-destructive text-primary-foreground hover:bg-destructive/90",
+          "bg-destructive text-primary-foreground hover:bg-destructive/80",
       },
     },
     defaultVariants: {

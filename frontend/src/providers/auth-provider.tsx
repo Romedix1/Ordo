@@ -1,6 +1,8 @@
 "use client";
 
-import { API_URL, getMe, refreshAccessToken, type Me } from "@/lib";
+import { API_URL } from "@/lib/auth";
+import { getMe, Me } from "@/lib/get-me";
+import { refreshAccessToken } from "@/lib/refresh-access-token";
 import {
   createContext,
   useContext,

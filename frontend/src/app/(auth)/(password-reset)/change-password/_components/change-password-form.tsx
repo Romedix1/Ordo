@@ -8,8 +8,11 @@ import {
   ErrorBox,
   PasswordInput,
 } from "@/app/_components/ui";
-import { ApiError, changePassword, ValidationError } from "@/lib";
-import { ResetPasswordSchema, ResetPasswordValues } from "@/schemas";
+import { ApiError, changePassword, ValidationError } from "@/lib/auth";
+import {
+  ResetPasswordSchema,
+  ResetPasswordValues,
+} from "@/schemas/forgot-password";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";

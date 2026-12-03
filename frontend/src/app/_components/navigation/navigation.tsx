@@ -125,7 +125,7 @@ export const Navigation = () => {
             {user && (
               <Button
                 onClick={() => setSearchOpen((prev) => !prev)}
-                className="sm:hidden"
+                className="px-2 sm:hidden"
                 aria-label="Open search"
                 variant="ghost"
               >

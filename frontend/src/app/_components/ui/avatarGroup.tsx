@@ -1,12 +1,8 @@
 import { Avatar } from "@/app/_components/ui";
-
-export interface AvatarUser {
-  id: string;
-  initials: string;
-}
+import { BoardMember } from "@/types/boards";
 
 interface AvatarGroupProps {
-  users: AvatarUser[];
+  users: BoardMember[];
 }
 
 export const AvatarGroup = ({ users }: AvatarGroupProps) => {

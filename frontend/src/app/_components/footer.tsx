@@ -15,7 +15,7 @@ export const Footer = async () => {
   return (
     <footer
       className={cn(
-        "px-4 py-6 sm:p-6",
+        "px-4 py-6 sm:p-6 mt-22",
         "border-t border-t-border",
         "flex flex-col gap-4 sm:flex-row sm:gap-0 sm:justify-between",
       )}

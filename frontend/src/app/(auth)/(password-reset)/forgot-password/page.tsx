@@ -7,11 +7,12 @@ import {
   Input,
   SuccessBox,
 } from "@/app/_components/ui";
-import { ApiError, forgotPasswordEmail, ValidationError } from "@/lib";
-import { ForgotPasswordSchema, ForgotPasswordValues } from "@/schemas";
+import { ApiError, forgotPasswordEmail, ValidationError } from "@/lib/auth";
+import {
+  ForgotPasswordSchema,
+  ForgotPasswordValues,
+} from "@/schemas/forgot-password";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
