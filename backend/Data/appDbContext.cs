@@ -13,6 +13,9 @@ public class AppDbContext : DbContext
     public DbSet<EmailOutboxMessage> EmailOutbox => Set<EmailOutboxMessage>();
     public DbSet<Board> Boards => Set<Board>();
     public DbSet<BoardMember> BoardMembers => Set<BoardMember>();
+    public DbSet<Card> Cards => Set<Card>();
+    public DbSet<Comment> Comments => Set<Comment>();
+    public DbSet<Label> Labels => Set<Label>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -71,6 +74,51 @@ public class AppDbContext : DbContext
                 .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasIndex(e => e.UserId);
+        });
+
+        modelBuilder.Entity<Comment>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Text).HasMaxLength(1024);
+            entity
+                .HasOne(e => e.Card)
+                .WithMany(c => c.Comments)
+                .HasForeignKey(e => e.CardId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity
+                .HasOne(e => e.Author)
+                .WithMany()
+                .HasForeignKey(e => e.AuthorId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        modelBuilder.Entity<Label>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Name).HasMaxLength(50);
+            entity
+                .HasOne(e => e.Board)
+                .WithMany(b => b.Labels)
+                .HasForeignKey(e => e.BoardId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Card>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            // entity.HasOne<Column>().WithOne().HasForeignKey<Card>(e=>e.ColumnId);
+            entity.Property(e => e.Name).HasMaxLength(256);
+            entity.Property(e => e.Description).HasMaxLength(2048);
+            entity
+                .HasOne(e => e.CreatedBy)
+                .WithMany()
+                .HasForeignKey(e => e.CreatedById)
+                .OnDelete(DeleteBehavior.SetNull);
+            entity.HasMany(e => e.Labels).WithMany().UsingEntity(j => j.ToTable("CardLabels"));
+            entity
+                .HasMany(e => e.Assignees)
+                .WithMany()
+                .UsingEntity(j => j.ToTable("CardAssignees"));
         });
     }
 }

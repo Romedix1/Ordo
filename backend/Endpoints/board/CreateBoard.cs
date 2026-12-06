@@ -8,6 +8,7 @@ namespace Ordo.Api.Endpoints;
 
 public record CreateBoardRequest(string Title, string? Description, string? Color);
 
+// TODO: ADD RATELIMIT
 public static class CreateBoard
 {
     private const int MaxBoardsPerUser = 10;

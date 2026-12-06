@@ -22,6 +22,36 @@ namespace Ordo.Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("CardLabel", b =>
+                {
+                    b.Property<Guid>("CardId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("LabelsId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("CardId", "LabelsId");
+
+                    b.HasIndex("LabelsId");
+
+                    b.ToTable("CardLabels", (string)null);
+                });
+
+            modelBuilder.Entity("CardUser", b =>
+                {
+                    b.Property<Guid>("AssigneesId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CardId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("AssigneesId", "CardId");
+
+                    b.HasIndex("CardId");
+
+                    b.ToTable("CardAssignees", (string)null);
+                });
+
             modelBuilder.Entity("Ordo.Api.Entities.Board", b =>
                 {
                     b.Property<Guid>("Id")
@@ -73,6 +103,84 @@ namespace Ordo.Api.Migrations
                     b.ToTable("BoardMembers");
                 });
 
+            modelBuilder.Entity("Ordo.Api.Entities.Card", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ColumnId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)");
+
+                    b.Property<DateOnly?>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.ToTable("Cards");
+                });
+
+            modelBuilder.Entity("Ordo.Api.Entities.Comment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("AuthorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CardId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("EditedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(1024)
+                        .HasColumnType("character varying(1024)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("CardId");
+
+                    b.ToTable("Comments");
+                });
+
             modelBuilder.Entity("Ordo.Api.Entities.EmailOutboxMessage", b =>
                 {
                     b.Property<Guid>("Id")
@@ -117,6 +225,30 @@ namespace Ordo.Api.Migrations
                     b.HasIndex("SentAt", "FailedAt", "NextAttemptAt");
 
                     b.ToTable("EmailOutbox");
+                });
+
+            modelBuilder.Entity("Ordo.Api.Entities.Label", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BoardId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Color")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BoardId");
+
+                    b.ToTable("Labels");
                 });
 
             modelBuilder.Entity("Ordo.Api.Entities.RefreshToken", b =>
@@ -209,6 +341,36 @@ namespace Ordo.Api.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("CardLabel", b =>
+                {
+                    b.HasOne("Ordo.Api.Entities.Card", null)
+                        .WithMany()
+                        .HasForeignKey("CardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Ordo.Api.Entities.Label", null)
+                        .WithMany()
+                        .HasForeignKey("LabelsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("CardUser", b =>
+                {
+                    b.HasOne("Ordo.Api.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("AssigneesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Ordo.Api.Entities.Card", null)
+                        .WithMany()
+                        .HasForeignKey("CardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Ordo.Api.Entities.BoardMember", b =>
                 {
                     b.HasOne("Ordo.Api.Entities.Board", "Board")
@@ -226,6 +388,45 @@ namespace Ordo.Api.Migrations
                     b.Navigation("Board");
                 });
 
+            modelBuilder.Entity("Ordo.Api.Entities.Card", b =>
+                {
+                    b.HasOne("Ordo.Api.Entities.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("CreatedBy");
+                });
+
+            modelBuilder.Entity("Ordo.Api.Entities.Comment", b =>
+                {
+                    b.HasOne("Ordo.Api.Entities.User", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Ordo.Api.Entities.Card", "Card")
+                        .WithMany("Comments")
+                        .HasForeignKey("CardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Card");
+                });
+
+            modelBuilder.Entity("Ordo.Api.Entities.Label", b =>
+                {
+                    b.HasOne("Ordo.Api.Entities.Board", "Board")
+                        .WithMany("Labels")
+                        .HasForeignKey("BoardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Board");
+                });
+
             modelBuilder.Entity("Ordo.Api.Entities.RefreshToken", b =>
                 {
                     b.HasOne("Ordo.Api.Entities.User", null)
@@ -237,7 +438,14 @@ namespace Ordo.Api.Migrations
 
             modelBuilder.Entity("Ordo.Api.Entities.Board", b =>
                 {
+                    b.Navigation("Labels");
+
                     b.Navigation("Members");
+                });
+
+            modelBuilder.Entity("Ordo.Api.Entities.Card", b =>
+                {
+                    b.Navigation("Comments");
                 });
 #pragma warning restore 612, 618
         }
