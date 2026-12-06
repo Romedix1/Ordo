@@ -16,6 +16,7 @@ public class AppDbContext : DbContext
     public DbSet<Card> Cards => Set<Card>();
     public DbSet<Comment> Comments => Set<Comment>();
     public DbSet<Label> Labels => Set<Label>();
+    public DbSet<Column> Columns => Set<Column>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -53,7 +54,7 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Board>(entity =>
         {
             entity.HasKey(e => e.Id);
-            entity.Property(e => e.Name).HasMaxLength(100);
+            entity.Property(e => e.Name).HasMaxLength(128);
         });
 
         modelBuilder.Entity<BoardMember>(entity =>
@@ -106,7 +107,11 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Card>(entity =>
         {
             entity.HasKey(e => e.Id);
-            // entity.HasOne<Column>().WithOne().HasForeignKey<Card>(e=>e.ColumnId);
+            entity
+                .HasOne(e => e.Column)
+                .WithMany(c => c.Cards)
+                .HasForeignKey(e => e.ColumnId)
+                .OnDelete(DeleteBehavior.Cascade);
             entity.Property(e => e.Name).HasMaxLength(256);
             entity.Property(e => e.Description).HasMaxLength(2048);
             entity
@@ -119,6 +124,19 @@ public class AppDbContext : DbContext
                 .HasMany(e => e.Assignees)
                 .WithMany()
                 .UsingEntity(j => j.ToTable("CardAssignees"));
+            entity.HasIndex(e => new { e.ColumnId, e.Position });
+        });
+
+        modelBuilder.Entity<Column>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Title).HasMaxLength(128);
+            entity
+                .HasOne(e => e.Board)
+                .WithMany(b => b.Columns)
+                .HasForeignKey(e => e.BoardId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasIndex(e => new { e.BoardId, e.Position });
         });
     }
 }

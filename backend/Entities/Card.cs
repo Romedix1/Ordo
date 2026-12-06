@@ -13,8 +13,7 @@ public class Card
 {
     public Guid Id { get; set; }
     public Guid ColumnId { get; set; }
-
-    // public Column Column { get; set; } = null!;
+    public Column Column { get; set; } = null!;
     public string Name { get; set; } = string.Empty;
     public int Position { get; set; }
     public string? Description { get; set; }

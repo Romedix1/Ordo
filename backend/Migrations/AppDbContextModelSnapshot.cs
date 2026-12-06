@@ -69,8 +69,8 @@ namespace Ordo.Api.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -146,7 +146,36 @@ namespace Ordo.Api.Migrations
 
                     b.HasIndex("CreatedById");
 
+                    b.HasIndex("ColumnId", "Position");
+
                     b.ToTable("Cards");
+                });
+
+            modelBuilder.Entity("Ordo.Api.Entities.Column", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BoardId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Color")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BoardId", "Position");
+
+                    b.ToTable("Columns");
                 });
 
             modelBuilder.Entity("Ordo.Api.Entities.Comment", b =>
@@ -390,12 +419,31 @@ namespace Ordo.Api.Migrations
 
             modelBuilder.Entity("Ordo.Api.Entities.Card", b =>
                 {
+                    b.HasOne("Ordo.Api.Entities.Column", "Column")
+                        .WithMany("Cards")
+                        .HasForeignKey("ColumnId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Ordo.Api.Entities.User", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.Navigation("Column");
+
                     b.Navigation("CreatedBy");
+                });
+
+            modelBuilder.Entity("Ordo.Api.Entities.Column", b =>
+                {
+                    b.HasOne("Ordo.Api.Entities.Board", "Board")
+                        .WithMany("Columns")
+                        .HasForeignKey("BoardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Board");
                 });
 
             modelBuilder.Entity("Ordo.Api.Entities.Comment", b =>
@@ -438,6 +486,8 @@ namespace Ordo.Api.Migrations
 
             modelBuilder.Entity("Ordo.Api.Entities.Board", b =>
                 {
+                    b.Navigation("Columns");
+
                     b.Navigation("Labels");
 
                     b.Navigation("Members");
@@ -446,6 +496,11 @@ namespace Ordo.Api.Migrations
             modelBuilder.Entity("Ordo.Api.Entities.Card", b =>
                 {
                     b.Navigation("Comments");
+                });
+
+            modelBuilder.Entity("Ordo.Api.Entities.Column", b =>
+                {
+                    b.Navigation("Cards");
                 });
 #pragma warning restore 612, 618
         }
