@@ -94,5 +94,6 @@ app.MapLogoutUser();
 app.MapCreateBoard();
 app.MapGetBoards();
 app.MapDeleteBoard();
+app.MapGetBoardDetails();
 
 app.Run();
