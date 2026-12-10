@@ -1,16 +1,20 @@
 import { colorVariants } from "@/constants";
+import { BoardRole } from "@/types/boards";
+import { AppTooltip } from "@/app/_components/ui/app-tooltip";
 import { cn } from "cn";
 import Image from "next/image";
 
 interface AvatarUser {
   name: string;
   avatarColor: number;
+  role?: number;
   avatarUrl?: string | null;
 }
 
 interface AvatarProps {
   user: AvatarUser;
   className?: string;
+  tooltip?: boolean;
 }
 
 const getInitials = (name: string) => {
@@ -28,29 +32,43 @@ const getInitials = (name: string) => {
   return (first + last).toUpperCase();
 };
 
-export const Avatar = ({ user, className }: AvatarProps) => {
+export const Avatar = ({ user, className, tooltip = false }: AvatarProps) => {
   const colors = Object.values(colorVariants);
   const color = colors[user.avatarColor] ?? colors[0];
 
-  if (user.avatarUrl) {
-    return (
-      <Image
-        src={user.avatarUrl}
-        alt={user.name}
-        className={cn("w-6 h-6 rounded-full object-cover", className)}
-      />
-    );
-  }
-
-  return (
+  const avatar = user.avatarUrl ? (
+    <Image
+      src={user.avatarUrl}
+      alt={user.name}
+      width={32}
+      height={32}
+      className={cn("size-8 rounded-full object-cover", className)}
+    />
+  ) : (
     <div
       className={cn(
-        "w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium",
-        "select-none cursor-pointer",
+        "size-8 rounded-full flex items-center justify-center text-xs font-medium select-none",
         color,
+        className,
       )}
     >
       {getInitials(user.name)}
     </div>
+  );
+
+  if (!tooltip) return avatar;
+
+  return (
+    <AppTooltip
+      label={user.name}
+      content={
+        <>
+          {user.name} &bull;{" "}
+          {user.role !== undefined ? BoardRole[user.role] : ""}
+        </>
+      }
+    >
+      {avatar}
+    </AppTooltip>
   );
 };

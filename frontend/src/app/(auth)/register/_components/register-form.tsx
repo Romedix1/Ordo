@@ -26,7 +26,9 @@ export const RegisterForm = () => {
       const response = await registerUser(data);
 
       if (response) {
-        router.push(`/confirm-email?userId=${response.id}&email=${encodeURIComponent(response.email)}`);
+        router.push(
+          `/confirm-email?userId=${response.id}&email=${encodeURIComponent(response.email)}`,
+        );
       }
     } catch (error) {
       if (error instanceof ValidationError) {
@@ -47,7 +49,7 @@ export const RegisterForm = () => {
       setError("root", { message });
     }
   });
-
+  // TODO: CLEAR DATA AFTER SUBMIT
   return (
     <AuthShell
       title="Create account"

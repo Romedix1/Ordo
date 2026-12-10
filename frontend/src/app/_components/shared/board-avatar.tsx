@@ -2,13 +2,13 @@ import { colorVariants } from "@/constants";
 import { cn } from "cn";
 
 export interface BoardAvatarProps {
-  firstLetter: string;
+  name: string;
   color: number;
   size?: "sm" | "base";
 }
 
 export const BoardAvatar = ({
-  firstLetter,
+  name,
   color,
   size = "base",
 }: BoardAvatarProps) => {
@@ -21,7 +21,7 @@ export const BoardAvatar = ({
         colorStyles,
       )}
     >
-      {firstLetter}
+      {name[0]}
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import { Button, buttonVariants } from "@/app/_components/ui";
 import { AvatarGroup } from "@/app/_components/ui/avatarGroup";
-import { BoardAvatar } from "@/app/dashboard/_components/board-avatar";
+import { BoardAvatar } from "@/app/_components/shared/board-avatar";
 import { changeBoardDialog } from "@/app/dashboard/_components/change-board-modal";
 import { deleteBoardDialog } from "@/app/dashboard/_components/delete-board-modal";
 import { BoardMember } from "@/types/boards";
@@ -45,7 +45,7 @@ export const BoardItem = ({
     >
       <div className="flex gap-3 items-center">
         <div>
-          <BoardAvatar firstLetter={name[0]} color={color} />
+          <BoardAvatar name={name} color={color} />
         </div>
         <div className="w-full flex items-start justify-between">
           <div>
