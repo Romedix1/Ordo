@@ -69,6 +69,8 @@ builder.Services.Configure<DataProtectionTokenProviderOptions>(option =>
 builder.Services.AddScoped<EmailConfirmationService>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<EmailForgotPasswordService>();
+builder.Services.AddScoped<BoardInviteEmailService>();
+builder.Services.AddSingleton<FrontendLinks>();
 builder.Services.AddDataProtection();
 builder.Services.AddSingleton<EmailService>();
 builder.Services.AddScoped<EmailOutbox>();
@@ -95,5 +97,6 @@ app.MapCreateBoard();
 app.MapGetBoards();
 app.MapDeleteBoard();
 app.MapGetBoardDetails();
+app.MapShareBoard();
 
 app.Run();

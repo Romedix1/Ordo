@@ -46,15 +46,16 @@ public static class GetBoardDetails
                 b.Id,
                 b.Name,
                 b.Description,
-                b.Color,
+                Color = b.Color ?? AccentColor.Indigo,
                 Members = b
                     .Members.OrderBy(m => m.JoinedAt)
                     .Select(m => new
                     {
-                        m.UserId,
+                        Id = m.UserId,
                         m.User.Name,
                         m.User.AvatarColor,
                         m.Role,
+                        m.User.Email,
                     })
                     .ToList(),
                 Columns = b
