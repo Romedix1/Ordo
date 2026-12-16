@@ -98,5 +98,8 @@ app.MapGetBoards();
 app.MapDeleteBoard();
 app.MapGetBoardDetails();
 app.MapShareBoard();
+app.MapGetInvite();
+app.MapDeclineInvite();
+app.MapAcceptInvite();
 
 app.Run();

@@ -13,7 +13,10 @@ public static class ShareBoard
 {
     public static IEndpointRouteBuilder MapShareBoard(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/share-board", Share).WithTags("board").RequireAuthorization();
+        app.MapPost("/share-board", Share)
+            .WithTags("board")
+            .RequireAuthorization()
+            .RequireRateLimiting("ShareBoard");
 
         return app;
     }
@@ -71,8 +74,10 @@ public static class ShareBoard
             ct
         );
 
+        var normalizedEmail = email.ToUpperInvariant();
+
         var isMember = await db.BoardMembers.AnyAsync(
-            bm => bm.BoardId == boardId && bm.User.Email == email,
+            bm => bm.BoardId == boardId && bm.User.NormalizedEmail == normalizedEmail,
             ct
         );
 

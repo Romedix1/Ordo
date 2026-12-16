@@ -10,6 +10,7 @@ public static class RateLimitPolicies
     public const string Login = "Login";
     public const string PasswordReset = "PasswordReset";
     public const string CreateBoard = "CreateBoard";
+    public const string ShareBoard = "ShareBoard";
 }
 
 public static class RateLimitingExtenstions
@@ -23,6 +24,7 @@ public static class RateLimitingExtenstions
             options.AddPerIpPolicy(RateLimitPolicies.Login, permitLimit: 5);
             options.AddPerIpPolicy(RateLimitPolicies.PasswordReset, permitLimit: 5);
             options.AddPerIpPolicy(RateLimitPolicies.CreateBoard, permitLimit: 5);
+            options.AddPerIpPolicy(RateLimitPolicies.ShareBoard, permitLimit: 5);
 
             options.OnRejected = async (context, token) =>
             {
