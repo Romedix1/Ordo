@@ -4,6 +4,8 @@ using Microsoft.IdentityModel.JsonWebTokens;
 using Ordo.Api.Data;
 using Ordo.Api.Entities;
 
+namespace Ordo.Api.Endpoints.Boards.Member;
+
 public static class DeleteMember
 {
     public static IEndpointRouteBuilder MapDeleteMember(this IEndpointRouteBuilder app)
@@ -43,7 +45,10 @@ public static class DeleteMember
         if (userId == memberId)
         {
             return Results.ValidationProblem(
-                new Dictionary<string, string[]> { ["member"] = ["Owner cannot remove themselves."] }
+                new Dictionary<string, string[]>
+                {
+                    ["member"] = ["Owner cannot remove themselves."],
+                }
             );
         }
 

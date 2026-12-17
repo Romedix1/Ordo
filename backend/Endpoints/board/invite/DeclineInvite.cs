@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Ordo.Api.Data;
 using Ordo.Api.Services;
 
-namespace Ordo.Api.Endpoints;
+namespace Ordo.Api.Endpoints.Boards.Invite;
 
 public static class DeclineInvite
 {

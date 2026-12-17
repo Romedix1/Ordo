@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Ordo.Api.Data;
 using Ordo.Api.Entities;
 
-namespace Ordo.Api.Endpoints;
+namespace Ordo.Api.Endpoints.Boards;
 
 public static class GetBoardDetails
 {

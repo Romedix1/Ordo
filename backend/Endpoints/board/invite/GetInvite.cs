@@ -5,7 +5,7 @@ using Ordo.Api.Data;
 using Ordo.Api.Entities;
 using Ordo.Api.Services;
 
-namespace Ordo.Api.Endpoints;
+namespace Ordo.Api.Endpoints.Boards.Invite;
 
 public static class GetInvite
 {

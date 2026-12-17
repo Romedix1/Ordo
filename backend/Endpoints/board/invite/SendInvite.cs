@@ -7,23 +7,25 @@ using Ordo.Api.Data;
 using Ordo.Api.Entities;
 using Ordo.Api.Services;
 
-public record ShareBoardRequest(Guid BoardId, string Email, BoardRole Role);
+namespace Ordo.Api.Endpoints.Boards.Invite;
 
-public static class ShareBoard
+public record SendInviteRequest(Guid BoardId, string Email, BoardRole Role);
+
+public static class SendInvite
 {
-    public static IEndpointRouteBuilder MapShareBoard(this IEndpointRouteBuilder app)
+    public static IEndpointRouteBuilder MapSendInvite(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/share-board", Share)
+        app.MapPost("/send-invite", Share)
             .WithTags("board")
             .RequireAuthorization()
-            .RequireRateLimiting("ShareBoard");
+            .RequireRateLimiting("SendInvite");
 
         return app;
     }
 
     private static async Task<IResult> Share(
         ClaimsPrincipal principal,
-        ShareBoardRequest request,
+        SendInviteRequest request,
         AppDbContext db,
         BoardInviteEmailService inviteEmailService,
         CancellationToken ct

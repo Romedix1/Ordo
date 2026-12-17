@@ -1,10 +1,9 @@
-
 using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using Ordo.Api.Entities;
 
-namespace Ordo.Api.Endpoints;
+namespace Ordo.Api.Endpoints.Auth;
 
 public static class ChangePassword
 {
@@ -12,7 +11,9 @@ public static class ChangePassword
 
     public static IEndpointRouteBuilder MapChangePassword(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/auth/change-password", Change).WithTags("Auth").RequireRateLimiting("PasswordReset");
+        app.MapPost("/auth/change-password", Change)
+            .WithTags("Auth")
+            .RequireRateLimiting("PasswordReset");
 
         return app;
     }
@@ -21,20 +22,22 @@ public static class ChangePassword
     {
         if (string.IsNullOrWhiteSpace(request.NewPassword))
         {
-            return Results.ValidationProblem(new Dictionary<string, string[]>
-            {
-                ["password"] = ["Password is required."]
-            });
+            return Results.ValidationProblem(
+                new Dictionary<string, string[]> { ["password"] = ["Password is required."] }
+            );
         }
 
-        var invalidLink = Results.ValidationProblem(new Dictionary<string, string[]>
-        {
-            ["token"] = ["This reset link is invalid or has expired."]
-        });
+        var invalidLink = Results.ValidationProblem(
+            new Dictionary<string, string[]>
+            {
+                ["token"] = ["This reset link is invalid or has expired."],
+            }
+        );
 
         if (string.IsNullOrWhiteSpace(request.UserId) || string.IsNullOrWhiteSpace(request.Token))
-        { return invalidLink; }
-
+        {
+            return invalidLink;
+        }
 
         var user = await users.FindByIdAsync(request.UserId);
 
@@ -61,12 +64,13 @@ public static class ChangePassword
             if (result.Errors.Any(errors => errors.Code == "InvalidToken"))
                 return invalidLink;
 
-            return Results.ValidationProblem(new Dictionary<string, string[]>
-            {
-                ["password"] = [.. result.Errors.Select(error => error.Description)]
-            });
+            return Results.ValidationProblem(
+                new Dictionary<string, string[]>
+                {
+                    ["password"] = [.. result.Errors.Select(error => error.Description)],
+                }
+            );
         }
-
 
         return Results.NoContent();
     }

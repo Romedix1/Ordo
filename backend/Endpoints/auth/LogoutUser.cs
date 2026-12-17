@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Ordo.Api.Data;
 using Ordo.Api.Services;
 
-namespace Ordo.Api.Endpoints;
+namespace Ordo.Api.Endpoints.Auth;
 
 public static class LogoutUser
 {

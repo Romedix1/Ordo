@@ -4,7 +4,7 @@ using Microsoft.IdentityModel.JsonWebTokens;
 using Ordo.Api.Data;
 using Ordo.Api.Entities;
 
-namespace Ordo.Api.Endpoints;
+namespace Ordo.Api.Endpoints.Boards;
 
 public record CreateBoardRequest(string Title, string? Description, string? Color);
 
