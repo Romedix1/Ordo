@@ -101,5 +101,6 @@ app.MapShareBoard();
 app.MapGetInvite();
 app.MapDeclineInvite();
 app.MapAcceptInvite();
+app.MapDeleteMember();
 
 app.Run();
