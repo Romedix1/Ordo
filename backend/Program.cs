@@ -105,6 +105,7 @@ app.MapGetInvite();
 app.MapDeclineInvite();
 app.MapAcceptInvite();
 app.MapGetPendingInvites();
+app.MapCancelInvite();
 app.MapDeleteMember();
 app.MapUpdateMemberRole();
 
