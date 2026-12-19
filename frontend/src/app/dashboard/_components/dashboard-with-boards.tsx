@@ -1,7 +1,8 @@
 import { BoardItem } from "@/app/dashboard/_components/board-item";
+import { BoardSummary } from "@/types/boards";
 
 interface DashboardWithBoardsProps {
-  boards: BoardItem[];
+  boards: BoardSummary[];
 }
 
 export const DashboardWithBoards = ({ boards }: DashboardWithBoardsProps) => {

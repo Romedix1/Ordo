@@ -39,7 +39,7 @@ export const RadioInput = ({
               className={cn(
                 `w-7 h-7 rounded-lg cursor-pointer`,
                 "has-checked:ring-2 has-checked:ring-ring has-checked:ring-offset-3 has-checked:ring-offset-card",
-                "has-focus-visible:ring-2 has-focus-visible:ring-ring/50 has-focus-visible:ring-offset-2",
+                "focus-ring-within has-focus-visible:ring-offset-2",
               )}
             >
               <InputPrimitive
