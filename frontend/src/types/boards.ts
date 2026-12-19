@@ -1,14 +1,10 @@
-import { BoardItem } from "@/app/dashboard/_components/board-item";
-
-export interface GetBoardsResponse {
-  totalBoardCount: number;
-  sharedBoardCount: number;
-  boards: BoardItem[];
-}
-
-export interface BoardMember {
-  name: string;
-  avatarColor: number;
+export enum AccentColor {
+  Indigo = 0,
+  Amber = 1,
+  Red = 2,
+  Green = 3,
+  Sky = 4,
+  Violet = 5,
 }
 
 export enum BoardRole {
@@ -28,20 +24,32 @@ export enum Priority {
 export interface UserSummary {
   id: string;
   name: string;
-  avatarColor: number;
+  avatarColor: AccentColor;
 }
 
-export interface BoardDetailsMember {
-  userId: string;
-  name: string;
-  avatarColor: number;
+export interface BoardMember extends UserSummary {
   role: BoardRole;
+}
+
+export interface BoardSummary {
+  id: string;
+  name: string;
+  description: string | null;
+  color: AccentColor;
+  updatedAt: string;
+  members: BoardMember[];
+}
+
+export interface GetBoardsResponse {
+  totalBoardCount: number;
+  sharedBoardCount: number;
+  boards: BoardSummary[];
 }
 
 export interface CardLabel {
   id: string;
   name: string;
-  color: number;
+  color: AccentColor;
 }
 
 export interface Card {
@@ -63,7 +71,7 @@ export interface Card {
 export interface Column {
   id: string;
   title: string;
-  color: number;
+  color: AccentColor;
   position: number;
   cards: Card[];
 }
@@ -72,8 +80,8 @@ export interface BoardDetails {
   id: string;
   name: string;
   description: string | null;
-  color: number;
-  members: BoardDetailsMember[];
+  color: AccentColor;
+  members: BoardMember[];
   columns: Column[];
 }
 

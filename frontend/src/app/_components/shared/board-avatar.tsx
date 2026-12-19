@@ -4,21 +4,28 @@ import { cn } from "cn";
 export interface BoardAvatarProps {
   name: string;
   color: number;
-  size?: "sm" | "base";
+  size?: keyof typeof sizes;
 }
+
+const sizes = {
+  sm: "size-7 text-sm",
+  default: "size-9 text-[16px]",
+  lg: "size-11 text-xl",
+};
 
 export const BoardAvatar = ({
   name,
   color,
-  size = "base",
+  size = "default",
 }: BoardAvatarProps) => {
   const colorStyles = Object.values(colorVariants)[color];
 
   return (
     <div
       className={cn(
-        "w-9 h-9 rounded-lg flex items-center justify-center text-[16px] font-semibold",
+        "rounded-lg flex items-center justify-center font-semibold select-none",
         colorStyles,
+        sizes[size],
       )}
     >
       {name[0]}

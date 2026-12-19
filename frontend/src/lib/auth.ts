@@ -9,6 +9,7 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public status: number,
+    public data: unknown = null,
   ) {
     super(message);
     this.name = "ApiError";
@@ -32,7 +33,7 @@ export async function throwApiError(
     throw new ValidationError(errorData.errors);
   }
 
-  throw new ApiError(errorData?.title || fallback, response.status);
+  throw new ApiError(errorData?.title || fallback, response.status, errorData);
 }
 
 export interface RegisterResponse {

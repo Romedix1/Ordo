@@ -108,6 +108,20 @@
   --label-violet-text: #c4b5fd;
 }
 
+@utility focus-ring {
+  @apply outline-none;
+
+  &:focus-visible {
+    @apply ring-[3px] ring-ring/50;
+  }
+}
+
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    @apply ring-[3px] ring-ring/50;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

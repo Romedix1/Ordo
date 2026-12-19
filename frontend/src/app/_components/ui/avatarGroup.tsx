@@ -1,9 +1,9 @@
 import { Avatar } from "@/app/_components/ui";
 import { AppTooltip } from "@/app/_components/ui/app-tooltip";
-import { BoardMember } from "@/types/boards";
+import { BoardRole, UserSummary } from "@/types/boards";
 
 interface AvatarGroupProps {
-  users: BoardMember[];
+  users: (UserSummary & { role?: BoardRole })[];
   tooltip?: boolean;
 }
 
@@ -41,8 +41,8 @@ export const AvatarGroup = ({ users, tooltip = false }: AvatarGroupProps) => {
         </AppTooltip>
       )}
 
-      {visibleUsers.map((user, index) => (
-        <Avatar key={`group-user-${index}`} user={user} tooltip={tooltip} />
+      {visibleUsers.map((user) => (
+        <Avatar key={user.id} user={user} tooltip={tooltip} />
       ))}
     </div>
   );
