@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { Input, PasswordInput } from "@/app/_components/ui";
 import { AuthShell } from "@/app/_components/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { LoginSchema, LoginValues } from "@/schemas/login";
 import Link from "next/link";
 import { useAuth } from "@/providers";
@@ -25,13 +25,29 @@ export const LoginForm = () => {
 
   const { signIn } = useAuth();
 
+  const searchParams = useSearchParams();
+
+  const getSafeRedirect = (next: string | null) => {
+    if (!next) return "/";
+
+    try {
+      const url = new URL(next, window.location.origin);
+
+      return url.origin === window.location.origin
+        ? url.pathname + url.search
+        : "/";
+    } catch {
+      return "/";
+    }
+  };
+
   const onSubmit = handleSubmit(async (data) => {
     try {
       const { accessToken } = await loginUser(data);
 
       await signIn(accessToken);
 
-      router.push("/");
+      router.push(getSafeRedirect(searchParams.get("next")));
     } catch (error) {
       if (error instanceof ValidationError) {
         Object.entries(error.errors).forEach(([field, messages]) => {
