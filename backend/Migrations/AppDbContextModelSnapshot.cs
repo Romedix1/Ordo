@@ -440,7 +440,7 @@ namespace Ordo.Api.Migrations
             modelBuilder.Entity("Ordo.Api.Entities.BoardInvite", b =>
                 {
                     b.HasOne("Ordo.Api.Entities.Board", "Board")
-                        .WithMany()
+                        .WithMany("Invites")
                         .HasForeignKey("BoardId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -537,6 +537,8 @@ namespace Ordo.Api.Migrations
             modelBuilder.Entity("Ordo.Api.Entities.Board", b =>
                 {
                     b.Navigation("Columns");
+
+                    b.Navigation("Invites");
 
                     b.Navigation("Labels");
 

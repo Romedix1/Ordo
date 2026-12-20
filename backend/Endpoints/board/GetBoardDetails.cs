@@ -39,6 +39,9 @@ public static class GetBoardDetails
             return Results.NotFound();
         }
 
+        var isOwner = userRole == BoardRole.Owner;
+        var now = DateTime.UtcNow;
+
         var board = await db
             .Boards.Where(b => b.Id == boardId)
             .Select(b => new
@@ -107,6 +110,11 @@ public static class GetBoardDetails
                             })
                             .ToList(),
                     })
+                    .ToList(),
+                PendingInvites = b
+                    .Invites.Where(bi => isOwner && bi.ExpiresAt > now)
+                    .OrderByDescending(bi => bi.CreatedAt)
+                    .Select(bi => new { bi.Id, bi.Email })
                     .ToList(),
             })
             .AsSplitQuery()

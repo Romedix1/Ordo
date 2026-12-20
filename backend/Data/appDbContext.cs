@@ -146,7 +146,7 @@ public class AppDbContext : DbContext
             entity.Property(e => e.Email).HasMaxLength(256);
             entity.Property(e => e.TokenHash).HasMaxLength(64);
             entity.Property(e => e.Role).HasConversion<string>().HasMaxLength(20);
-            entity.HasOne(e => e.Board).WithMany().HasForeignKey(e => e.BoardId);
+            entity.HasOne(e => e.Board).WithMany(b => b.Invites).HasForeignKey(e => e.BoardId);
         });
     }
 }

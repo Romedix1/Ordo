@@ -10,5 +10,6 @@ public class Board
     public AccentColor? Color { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
+    public List<BoardInvite> Invites { get; set; } = [];
     public List<BoardMember> Members { get; set; } = [];
 }
