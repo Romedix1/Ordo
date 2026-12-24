@@ -34,9 +34,9 @@ export const UserAction = () => {
               aria-label="Open user menu"
               className={cn(
                 "rounded-full",
-                "duration-200 outline-none",
+                "duration-200 focus-ring cursor-pointer",
                 "hover:ring-2 hover:ring-primary/50 hover:ring-offset-2 hover:ring-offset-background",
-                "focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                "focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 "data-popup-open:ring-2 data-popup-open:ring-primary data-popup-open:ring-offset-background data-popup-open:ring-offset-2",
               )}
             >

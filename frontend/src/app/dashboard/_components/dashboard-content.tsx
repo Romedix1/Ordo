@@ -1,6 +1,5 @@
 "use client";
 
-import { BoardItem } from "@/app/dashboard/_components/board-item";
 import { ChangeBoardModal } from "@/app/dashboard/_components/change-board-modal";
 import { DashboardEmpty } from "@/app/dashboard/_components/dashboard-empty";
 import { DashboardHeader } from "@/app/dashboard/_components/dashboard-header";
@@ -8,6 +7,7 @@ import { DashboardWithBoards } from "@/app/dashboard/_components/dashboard-with-
 import { DeleteBoardModal } from "@/app/dashboard/_components/delete-board-modal";
 import { getBoards } from "@/lib/board-actions";
 import { useAuth } from "@/providers";
+import { BoardSummary } from "@/types/boards";
 import { cn } from "cn";
 import { useEffect, useState } from "react";
 
@@ -16,7 +16,7 @@ export const DashboardContent = () => {
 
   const [totalBoards, setTotalBoards] = useState<number>(0);
   const [sharedBoards, setSharedBoards] = useState<number>(0);
-  const [boards, setBoards] = useState<BoardItem[] | null>(null);
+  const [boards, setBoards] = useState<BoardSummary[] | null>(null);
 
   useEffect(() => {
     async function loadBoards() {

@@ -4,7 +4,7 @@ using Ordo.Api.Data;
 using Ordo.Api.Entities;
 using Ordo.Api.Services;
 
-namespace Ordo.Api.Endpoints;
+namespace Ordo.Api.Endpoints.Auth;
 
 public static class RefreshAccessToken
 {

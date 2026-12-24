@@ -1,23 +1,14 @@
 import { Button, buttonVariants } from "@/app/_components/ui";
 import { AvatarGroup } from "@/app/_components/ui/avatarGroup";
-import { BoardAvatar } from "@/app/dashboard/_components/board-avatar";
+import { BoardAvatar } from "@/app/_components/shared/board-avatar";
 import { changeBoardDialog } from "@/app/dashboard/_components/change-board-modal";
 import { deleteBoardDialog } from "@/app/dashboard/_components/delete-board-modal";
-import { BoardMember } from "@/types/boards";
+import { BoardSummary } from "@/types/boards";
 import { Menu } from "@base-ui/react";
 import { cn } from "cn";
 import { formatDistanceToNow } from "date-fns";
 import { EllipsisIcon, Pen, Trash } from "lucide-react";
 import Link from "next/link";
-
-export interface BoardItem {
-  id: string;
-  name: string;
-  description: string;
-  color: number;
-  updatedAt: string;
-  members: BoardMember[];
-}
 
 const itemClass = (variant: "ghost" | "secondary", extra?: string) =>
   buttonVariants({
@@ -32,20 +23,19 @@ export const BoardItem = ({
   color,
   updatedAt,
   members,
-}: BoardItem) => {
+}: BoardSummary) => {
   return (
     <Link
       href={`/board/${id}`}
       className={cn(
-        "flex flex-col group gap-4 p-4 bg-card border border-border rounded-xl outline-none",
+        "flex flex-col group gap-4 p-4 bg-card border border-border rounded-xl focus-ring",
         "hover:border-border-dashed hover:bg-accent/40 hover:duration-300",
-        "focus-visible:ring-[3px] ring-ring/50",
         "has-data-popup-open:bg-accent/40 has-data-popup-open:border-border-dashed",
       )}
     >
       <div className="flex gap-3 items-center">
         <div>
-          <BoardAvatar firstLetter={name[0]} color={color} />
+          <BoardAvatar name={name} color={color} />
         </div>
         <div className="w-full flex items-start justify-between">
           <div>

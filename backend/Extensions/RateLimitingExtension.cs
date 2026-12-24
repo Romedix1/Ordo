@@ -10,6 +10,8 @@ public static class RateLimitPolicies
     public const string Login = "Login";
     public const string PasswordReset = "PasswordReset";
     public const string CreateBoard = "CreateBoard";
+    public const string SendInvite = "SendInvite";
+    public const string UpdateMemberRole = "UpdateMemberRole";
 }
 
 public static class RateLimitingExtenstions
@@ -23,6 +25,8 @@ public static class RateLimitingExtenstions
             options.AddPerIpPolicy(RateLimitPolicies.Login, permitLimit: 5);
             options.AddPerIpPolicy(RateLimitPolicies.PasswordReset, permitLimit: 5);
             options.AddPerIpPolicy(RateLimitPolicies.CreateBoard, permitLimit: 5);
+            options.AddPerIpPolicy(RateLimitPolicies.SendInvite, permitLimit: 5);
+            options.AddPerIpPolicy(RateLimitPolicies.UpdateMemberRole, permitLimit: 5);
 
             options.OnRejected = async (context, token) =>
             {
@@ -31,6 +35,8 @@ public static class RateLimitingExtenstions
                     cancellationToken: token
                 );
             };
+
+            options.RejectionStatusCode = 429;
         });
 
         return services;

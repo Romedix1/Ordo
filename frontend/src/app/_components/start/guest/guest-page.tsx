@@ -113,7 +113,7 @@ export const GuestPage = () => {
                 "text-[14px] font-medium text-foreground flex items-center gap-3 group",
                 "underline decoration-2 underline-offset-4 decoration-transparent",
                 "transition-colors duration-300 hover:decoration-border-dashed",
-                "rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                "rounded-sm focus-ring",
               )}
             >
               I already have an account

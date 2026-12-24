@@ -59,7 +59,7 @@ export const Navigation = () => {
               endAdornment={
                 <button
                   aria-label="Close search"
-                  className="mr-2 rounded-md p-1 cursor-pointer text-muted-foreground outline-none hover:text-destructive focus-visible:text-destructive focus-visible:ring-2 focus-visible:ring-destructive/50"
+                  className="mr-2 rounded-md p-1 cursor-pointer text-muted-foreground focus-ring hover:text-destructive focus-visible:text-destructive focus-visible:ring-destructive/50"
                 >
                   <X
                     onClick={() => setSearchOpen(false)}
@@ -97,7 +97,7 @@ export const Navigation = () => {
             >
               {guestLinks.map((link) => {
                 const linkStyles =
-                  "rounded-md outline-none hover:text-foreground focus-visible:ring-2 focus-visible:text-foreground focus-visible:ring-primary duration-200";
+                  "rounded-md focus-ring hover:text-foreground focus-visible:text-foreground duration-200";
 
                 return (
                   <li key={`guest-link-${link.text}`}>

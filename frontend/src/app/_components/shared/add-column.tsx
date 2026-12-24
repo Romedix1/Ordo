@@ -15,7 +15,9 @@ export const AddColumn = () => {
 
           <div className="flex gap-2">
             <Button>Add</Button>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost" onClick={() => setIsEditing(false)}>
+              Cancel
+            </Button>
           </div>
         </>
       ) : (

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Ordo.Api.Data;
 using Ordo.Api.Entities;
 
-namespace Ordo.Api.Endpoints;
+namespace Ordo.Api.Endpoints.Boards;
 
 public static class GetBoards
 {
@@ -40,15 +40,17 @@ public static class GetBoards
                 m.Board.Id,
                 m.Board.Name,
                 m.Board.Description,
-                m.Board.Color,
+                Color = m.Board.Color ?? AccentColor.Indigo,
                 m.Board.UpdatedAt,
                 Members = m
-                    .Board.Members.Join(
-                        db.Users,
-                        bm => bm.UserId,
-                        u => u.Id,
-                        (bm, u) => new { u.Name, u.AvatarColor }
-                    )
+                    .Board.Members.OrderBy(bm => bm.JoinedAt)
+                    .Select(bm => new
+                    {
+                        Id = bm.UserId,
+                        bm.User.Name,
+                        bm.User.AvatarColor,
+                        bm.Role,
+                    })
                     .ToList(),
             })
             .OrderByDescending((b) => b.UpdatedAt)

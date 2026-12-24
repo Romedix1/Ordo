@@ -1,4 +1,5 @@
-import { AvatarUser, Badge } from "@/app/_components/ui";
+import { Badge } from "@/app/_components/ui";
+import { UserSummary } from "@/types/boards";
 import { AvatarGroup } from "@/app/_components/ui/avatarGroup";
 import { cn } from "cn";
 import { MessageSquare } from "lucide-react";
@@ -14,7 +15,7 @@ export interface CardProps {
   badges: Badge[];
   title: string;
   commentsCount: number;
-  assignedUsers: AvatarUser[];
+  assignedUsers: UserSummary[];
   isDragging?: boolean;
 }
 
@@ -31,8 +32,8 @@ export const Card = ({
       tabIndex={0}
       className={cn(
         "p-3 flex flex-col gap-2 w-full",
-        "bg-card border-border rounded-lg outline-none",
-        "hover:border-muted-foreground/30 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "bg-card border-border rounded-lg focus-ring",
+        "hover:border-muted-foreground/30",
         isDragging
           ? "rotate-2 border-ring opacity-90 cursor-grab"
           : "cursor-pointer",

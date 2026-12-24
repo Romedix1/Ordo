@@ -1,5 +1,10 @@
 import { LoginForm } from "@/app/(auth)/login/_components/login-form";
+import { Suspense } from "react";
 
 export default function Loginpage() {
-  return <LoginForm />;
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
+  );
 }

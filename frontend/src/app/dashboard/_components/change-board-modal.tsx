@@ -2,6 +2,7 @@
 
 import { Modal } from "@/app/_components/shared/modal";
 import { Button, ErrorBox, Input, Textarea } from "@/app/_components/ui";
+import { CloseModalBtn } from "@/app/_components/ui/close-modal-btn";
 import { RadioInput } from "@/app/_components/ui/radio-input";
 import { colorHEX } from "@/constants";
 import { ValidationError } from "@/lib/auth";
@@ -10,7 +11,6 @@ import { useAuth } from "@/providers";
 import { CreateBoardSchema, CreateBoardValues } from "@/schemas/create-board";
 import { Drawer } from "@base-ui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
@@ -19,7 +19,7 @@ export const changeBoardDialog = Drawer.createHandle<ChangeBoardPayload>();
 interface ChangeBoardPayload {
   id: string;
   title: string;
-  description: string;
+  description: string | null;
   color: number;
 }
 
@@ -98,9 +98,7 @@ const BoardForm = ({ board }: { board?: ChangeBoardPayload }) => {
           {isEdit ? "Edit board" : "New board"}
         </Drawer.Title>
 
-        <Drawer.Close render={<Button variant="ghost" className="p-1" />}>
-          <X className="w-8 h-8" />
-        </Drawer.Close>
+        <CloseModalBtn />
       </div>
 
       <form onSubmit={onSubmit} className="flex flex-col gap-4 sm:gap-5">

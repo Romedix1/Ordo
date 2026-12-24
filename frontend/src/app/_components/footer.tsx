@@ -22,7 +22,7 @@ export const Footer = async () => {
     >
       <div className="flex items-center gap-3 w-full">
         <Logo size="responsive" />
-        <p className="text-[13px] text-[#71717a]">
+        <p className="text-[13px] text-zinc-500">
           &copy; {dateYear} &bull; Built by Romedix1
         </p>
       </div>

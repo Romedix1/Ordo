@@ -13,6 +13,11 @@ public class AppDbContext : DbContext
     public DbSet<EmailOutboxMessage> EmailOutbox => Set<EmailOutboxMessage>();
     public DbSet<Board> Boards => Set<Board>();
     public DbSet<BoardMember> BoardMembers => Set<BoardMember>();
+    public DbSet<Card> Cards => Set<Card>();
+    public DbSet<Comment> Comments => Set<Comment>();
+    public DbSet<Label> Labels => Set<Label>();
+    public DbSet<Column> Columns => Set<Column>();
+    public DbSet<BoardInvite> BoardInvites => Set<BoardInvite>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -50,7 +55,7 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Board>(entity =>
         {
             entity.HasKey(e => e.Id);
-            entity.Property(e => e.Name).HasMaxLength(100);
+            entity.Property(e => e.Name).HasMaxLength(128);
         });
 
         modelBuilder.Entity<BoardMember>(entity =>
@@ -65,12 +70,83 @@ public class AppDbContext : DbContext
                 .OnDelete(DeleteBehavior.Cascade);
 
             entity
-                .HasOne<User>()
+                .HasOne(e => e.User)
                 .WithMany()
                 .HasForeignKey(e => e.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasIndex(e => e.UserId);
+        });
+
+        modelBuilder.Entity<Comment>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Text).HasMaxLength(1024);
+            entity
+                .HasOne(e => e.Card)
+                .WithMany(c => c.Comments)
+                .HasForeignKey(e => e.CardId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity
+                .HasOne(e => e.Author)
+                .WithMany()
+                .HasForeignKey(e => e.AuthorId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        modelBuilder.Entity<Label>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Name).HasMaxLength(50);
+            entity
+                .HasOne(e => e.Board)
+                .WithMany(b => b.Labels)
+                .HasForeignKey(e => e.BoardId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Card>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity
+                .HasOne(e => e.Column)
+                .WithMany(c => c.Cards)
+                .HasForeignKey(e => e.ColumnId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.Property(e => e.Name).HasMaxLength(256);
+            entity.Property(e => e.Description).HasMaxLength(2048);
+            entity
+                .HasOne(e => e.CreatedBy)
+                .WithMany()
+                .HasForeignKey(e => e.CreatedById)
+                .OnDelete(DeleteBehavior.SetNull);
+            entity.HasMany(e => e.Labels).WithMany().UsingEntity(j => j.ToTable("CardLabels"));
+            entity
+                .HasMany(e => e.Assignees)
+                .WithMany()
+                .UsingEntity(j => j.ToTable("CardAssignees"));
+            entity.HasIndex(e => new { e.ColumnId, e.Position });
+        });
+
+        modelBuilder.Entity<Column>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Title).HasMaxLength(128);
+            entity
+                .HasOne(e => e.Board)
+                .WithMany(b => b.Columns)
+                .HasForeignKey(e => e.BoardId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasIndex(e => new { e.BoardId, e.Position });
+        });
+
+        modelBuilder.Entity<BoardInvite>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Email).HasMaxLength(256);
+            entity.Property(e => e.TokenHash).HasMaxLength(64);
+            entity.Property(e => e.Role).HasConversion<string>().HasMaxLength(20);
+            entity.HasOne(e => e.Board).WithMany(b => b.Invites).HasForeignKey(e => e.BoardId);
         });
     }
 }

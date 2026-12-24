@@ -3,7 +3,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Ordo.Api.Entities;
 
-namespace Ordo.Api.Endpoints;
+namespace Ordo.Api.Endpoints.Auth;
 
 public static class GetUserData
 {
