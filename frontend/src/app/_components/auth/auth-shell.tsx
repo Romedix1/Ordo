@@ -1,7 +1,7 @@
 "use client";
 
 import { GithubButton } from "@/app/_components/auth/github-button";
-import { Button, CardContainer, ErrorBox, Logo } from "@/app/_components/ui";
+import { Button, CardContainer, ErrorBox } from "@/app/_components/ui";
 import Link from "next/link";
 import { ReactNode } from "react";
 
