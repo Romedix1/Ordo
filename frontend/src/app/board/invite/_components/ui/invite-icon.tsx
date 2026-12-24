@@ -20,8 +20,8 @@ export const InviteIcon = ({ variant }: InviteIconProps) => {
   const iconData: Record<IconVariants, VariantData> = {
     another: {
       icon: <User2 className={cn(iconStyles)} />,
-      iconColor: "text-[#FBBF24]",
-      bgColor: "bg-[#FBBF24]/10",
+      iconColor: "text-label-amber-foreground",
+      bgColor: "bg-label-amber-foreground/10",
     },
     invalid: {
       icon: <CircleAlert className={cn(iconStyles)} />,
