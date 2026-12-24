@@ -17,47 +17,43 @@ import { cancelInvite, inviteUser, resendInvite } from "@/lib/invite-actions";
 import { useCountdown } from "@/hooks/useCountdown";
 import { useAuth } from "@/providers";
 import { SendInviteSchema, SendInviteValues } from "@/schemas/share-board";
-import { BoardMember, BoardRole, PendingInvites } from "@/types/boards";
+import {
+  BoardMemberWithEmail,
+  BoardRole,
+  PendingInvites,
+} from "@/types/boards";
 import { Drawer } from "@base-ui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useParams } from "next/navigation";
 import { startTransition, useOptimistic, useState } from "react";
 import { useForm } from "react-hook-form";
 
-export interface BoardMemberWithEmail extends BoardMember {
-  email: string;
-}
-
-interface ShareBoardPayload {
-  id: string;
-  title: string;
-  color: number;
-  members: BoardMemberWithEmail[];
-  invites: PendingInvites[];
-}
-
-export const shareBoardModal = Drawer.createHandle<ShareBoardPayload>();
-
 interface ShareModalProps {
+  board: {
+    id: string;
+    title: string;
+    color: number;
+    members: BoardMemberWithEmail[];
+    invites: PendingInvites[];
+  };
   onMemberRemoved: (memberId: string) => void;
   onMemberRoleChanged: (memberId: string, role: BoardRole) => void;
+  onInviteAdded: (invite: PendingInvites) => void;
+  onInviteCancelled: (inviteId: string) => void;
 }
 
-export const ShareModalModal = ({
+export const ShareModal = ({
+  board,
   onMemberRemoved,
   onMemberRoleChanged,
+  onInviteAdded,
+  onInviteCancelled,
 }: ShareModalProps) => {
   const { accessToken } = useAuth();
-  const { id: boardId } = useParams<{ id: string }>();
+  const boardId = board.id;
 
   const { isRunning: success, starCountdown: showSuccess } = useCountdown(4);
 
   const [newUserRole, setNewUserRole] = useState<InviteRole>(BoardRole.Editor);
-
-  const [removedIds, setRemovedIds] = useState<string[]>([]);
-  const [cancelledInviteIds, setCancelledInviteIds] = useState<string[]>([]);
-
-  const [addedInvites, setAddedInvites] = useState<PendingInvites[]>([]);
 
   const [memberError, setMemberError] = useState("");
   const [resendError, setResendError] = useState("");
@@ -94,7 +90,7 @@ export const ShareModalModal = ({
         role: newUserRole,
       });
 
-      setAddedInvites((added) => [...added, invite]);
+      onInviteAdded(invite);
       reset();
       showSuccess();
     } catch (error) {
@@ -124,7 +120,6 @@ export const ShareModalModal = ({
 
     try {
       await deleteMember(accessToken, boardId, memberId);
-      setRemovedIds((ids) => [...ids, memberId]);
       onMemberRemoved(memberId);
     } catch (error) {
       setMemberError(
@@ -143,7 +138,7 @@ export const ShareModalModal = ({
     try {
       await cancelInvite(accessToken, boardId, inviteId);
 
-      setCancelledInviteIds((ids) => [...ids, inviteId]);
+      onInviteCancelled(inviteId);
     } catch (error) {
       setMemberError(
         error instanceof ApiError
@@ -206,108 +201,96 @@ export const ShareModalModal = ({
     copyError;
 
   return (
-    <Modal handle={shareBoardModal}>
-      {(board) => {
-        if (!board) return null;
+    <Modal trigger={<Button>Share</Button>}>
+      {() => (
+        <>
+          <div className="flex justify-between">
+            <div className="flex flex-col gap-1.5">
+              <Drawer.Title className="text-xl font-semibold">
+                Share board
+              </Drawer.Title>
 
-        return (
-          <>
-            <div className="flex justify-between">
-              <div className="flex flex-col gap-1.5">
-                <Drawer.Title className="text-xl font-semibold">
-                  Share board
-                </Drawer.Title>
-
-                <div className="flex items-center gap-1.5">
-                  <BoardAvatar
-                    size="sm"
-                    name={board.title}
-                    color={board.color}
-                  />{" "}
-                  <p className="text-sm text-muted-foreground">{board.title}</p>
-                </div>
+              <div className="flex items-center gap-1.5">
+                <BoardAvatar size="sm" name={board.title} color={board.color} />{" "}
+                <p className="text-sm text-muted-foreground">{board.title}</p>
               </div>
-
-              <CloseModalBtn />
             </div>
 
-            <form onSubmit={onSubmit} className="flex flex-col gap-1.5">
-              <label
-                htmlFor="invite-email"
-                className="text-sm font-medium text-foreground"
+            <CloseModalBtn />
+          </div>
+
+          <form onSubmit={onSubmit} className="flex flex-col gap-1.5">
+            <label
+              htmlFor="invite-email"
+              className="text-sm font-medium text-foreground"
+            >
+              Invite people
+            </label>
+
+            <div className="flex flex-col sm:flex-row items-start gap-2">
+              <Input
+                {...register("email")}
+                id="invite-email"
+                placeholder="email@example.com"
+                className="h-10 pr-26"
+                endAdornment={
+                  <RoleSelect value={newUserRole} onChange={setNewUserRole} />
+                }
+              />
+
+              <Button
+                disabled={isSubmitting}
+                className="h-10 shrink-0 w-full sm:w-fit"
+                type="submit"
               >
-                Invite people
-              </label>
+                Invite
+              </Button>
+            </div>
+          </form>
 
-              <div className="flex flex-col sm:flex-row items-start gap-2">
-                <Input
-                  {...register("email")}
-                  id="invite-email"
-                  placeholder="email@example.com"
-                  className="h-10 pr-26"
-                  endAdornment={
-                    <RoleSelect value={newUserRole} onChange={setNewUserRole} />
+          {formError && <ErrorBox error={formError} />}
+
+          {success && <SuccessBox message="Invite sent." />}
+
+          <div className="flex flex-col gap-3">
+            <h3>People with access</h3>
+
+            <ul className="overflow-y-auto max-h-60 flex flex-col gap-3">
+              {board.members.map((member) => (
+                <MemberRow
+                  key={member.id}
+                  member={member}
+                  role={optimisticRoles[member.id] ?? member.role}
+                  onRoleChange={(role) =>
+                    handleRoleChange(
+                      member.id,
+                      role,
+                      optimisticRoles[member.id] ?? member.role,
+                    )
                   }
+                  onRemove={() => handleDeleteMember(member.id)}
                 />
+              ))}
 
-                <Button
-                  disabled={isSubmitting}
-                  className="h-10 shrink-0 w-full sm:w-fit"
-                  type="submit"
-                >
-                  Invite
-                </Button>
-              </div>
-            </form>
+              {board.invites.map((invite) => (
+                <PendingInvite
+                  key={invite.id}
+                  expired={invite.isExpired}
+                  email={invite.email}
+                  onResend={() => handleResend(invite.id)}
+                  onInviteCancel={() => handleCancelInvite(invite.id)}
+                />
+              ))}
+            </ul>
+          </div>
 
-            {formError && <ErrorBox error={formError} />}
+          <div className="flex border-t border-border pt-4 gap-3 items-start justify-between">
+            <CopyButton setCopyError={setCopyError} />
 
-            {success && <SuccessBox message="Invite sent." />}
-
-            <div className="flex flex-col gap-3">
-              <h3>People with access</h3>
-
-              <ul className="overflow-y-auto max-h-60 flex flex-col gap-3">
-                {board.members
-                  .filter((member) => !removedIds.includes(member.id))
-                  .map((member) => (
-                    <MemberRow
-                      key={member.id}
-                      member={member}
-                      role={optimisticRoles[member.id] ?? member.role}
-                      onRoleChange={(role) =>
-                        handleRoleChange(
-                          member.id,
-                          role,
-                          optimisticRoles[member.id] ?? member.role,
-                        )
-                      }
-                      onRemove={() => handleDeleteMember(member.id)}
-                    />
-                  ))}
-
-                {[...board.invites, ...addedInvites]
-                  .filter((invite) => !cancelledInviteIds.includes(invite.id))
-                  .map((invite) => (
-                    <PendingInvite
-                      key={invite.id}
-                      expired={invite.isExpired}
-                      email={invite.email}
-                      onResend={() => handleResend(invite.id)}
-                      onInviteCancel={() => handleCancelInvite(invite.id)}
-                    />
-                  ))}
-              </ul>
-            </div>
-
-            <div className="flex border-t border-border pt-4 gap-3 items-start justify-between">
-              <CopyButton setCopyError={setCopyError} />
-
-              <Button onClick={() => shareBoardModal.close()}>Done</Button>
-            </div>
-          </>
-        );
-      }}
+            <Drawer.Close render={<Button />}>Done</Drawer.Close>
+          </div>
+        </>
+      )}
     </Modal>
   );
 };
