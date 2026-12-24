@@ -6,7 +6,7 @@ using Ordo.Api.Entities;
 
 namespace Ordo.Api.Endpoints.Boards.Invite;
 
-public record PendingInviteResponse(Guid Id, string Email);
+public record PendingInviteResponse(Guid Id, string Email, bool IsExpired);
 
 public static class GetPendingInvites
 {
@@ -46,9 +46,13 @@ public static class GetPendingInvites
         var now = DateTime.UtcNow;
 
         var invites = await db
-            .BoardInvites.Where(bi => bi.BoardId == boardId && bi.ExpiresAt > now)
+            .BoardInvites.Where(bi => bi.BoardId == boardId)
             .OrderByDescending(bi => bi.CreatedAt)
-            .Select(bi => new PendingInviteResponse(bi.Id, bi.Email))
+            .Select(bi => new PendingInviteResponse(
+                bi.Id,
+                bi.Email,
+                IsExpired: bi.ExpiresAt <= now
+            ))
             .ToListAsync(ct);
 
         return Results.Ok(invites);

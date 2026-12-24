@@ -121,6 +121,6 @@ public static class SendInvite
             ct
         );
 
-        return Results.Ok();
+        return Results.Ok(new { boardInvite.Id, boardInvite.Email });
     }
 }

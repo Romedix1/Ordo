@@ -112,9 +112,9 @@ public static class GetBoardDetails
                     })
                     .ToList(),
                 PendingInvites = b
-                    .Invites.Where(bi => isOwner && bi.ExpiresAt > now)
+                    .Invites.Where(bi => isOwner)
                     .OrderByDescending(bi => bi.CreatedAt)
-                    .Select(bi => new { bi.Id, bi.Email })
+                    .Select(bi => new { bi.Id, bi.Email, IsExpired = bi.ExpiresAt <= now })
                     .ToList(),
             })
             .AsSplitQuery()
