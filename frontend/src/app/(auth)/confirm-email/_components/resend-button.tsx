@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/app/_components/ui";
-import { useCountdown } from "@/hooks";
+import { useCountdown } from "@/hooks/useCountdown";
 import { ApiError, resendConfirmationEmail } from "@/lib/auth";
 import { useState } from "react";
 

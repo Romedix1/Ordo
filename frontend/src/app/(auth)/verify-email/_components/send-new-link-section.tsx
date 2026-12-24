@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Input } from "@/app/_components/ui";
-import { useCountdown } from "@/hooks";
+import { useCountdown } from "@/hooks/useCountdown";
 import { ApiError, resendConfirmationEmail } from "@/lib/auth";
 import { ResendEmailSchema, ResendEmailValues } from "@/schemas/resend-email";
 import { zodResolver } from "@hookform/resolvers/zod";

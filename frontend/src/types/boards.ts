@@ -76,6 +76,11 @@ export interface Column {
   cards: Card[];
 }
 
+export interface PendingInvites {
+  id: string;
+  email: string;
+  isExpired: boolean;
+}
 export interface BoardDetails {
   id: string;
   name: string;
@@ -83,6 +88,7 @@ export interface BoardDetails {
   color: AccentColor;
   members: BoardMember[];
   columns: Column[];
+  pendingInvites: PendingInvites[];
 }
 
 export interface GetBoardDetailsResponse {

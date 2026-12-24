@@ -53,9 +53,30 @@ export const BoardContent = ({ id }: BoardContentProps) => {
     0,
   );
 
+  const updateMembers = (memberId: string) =>
+    setBoard(
+      (current) =>
+        current && {
+          ...current,
+          members: current.members.filter((m) => m.id !== memberId),
+        },
+    );
+
+  const updateMemberRole = (memberId: string, role: BoardRole) =>
+    setBoard(
+      (current) =>
+        current && {
+          ...current,
+          members: current.members.map((member) =>
+            member.id === memberId ? { ...member, role } : member,
+          ),
+        },
+    );
+
   return (
     <>
       <BoardHeader
+        id={board.id}
         name={board.name}
         description={board.description}
         color={board.color}
@@ -63,11 +84,10 @@ export const BoardContent = ({ id }: BoardContentProps) => {
         columnCount={columnCount}
         cardCount={cardCount}
         users={board.members}
+        pendingInvites={board.pendingInvites}
+        onMemberRemoved={updateMembers}
+        onMemberRoleChanged={updateMemberRole}
       />
-
-      <div className="overflow-x-auto p-4 pt-0">
-        <AddColumn />
-      </div>
     </>
   );
 };

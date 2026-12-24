@@ -69,3 +69,37 @@ export async function getBoardDetails(
 
   return response.json();
 }
+
+export async function deleteMember(
+  accessToken: string,
+  boardId: string,
+  memberId: string,
+) {
+  const response = await fetch(
+    `${API_URL}/boards/${boardId}/members/${memberId}`,
+    {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${accessToken}` },
+    },
+  );
+
+  if (!response.ok) {
+    await throwApiError(response, "Failed to delete board member");
+  }
+}
+
+export async function updateMemberRole(
+  accessToken: string,
+  boardId: string,
+  memberId: string,
+  role: BoardRole,
+) {
+  const response = await fetch(
+    `${API_URL}/boards/${boardId}/members/${memberId}?role=${role}`,
+    { method: "PATCH", headers: { Authorization: `Bearer ${accessToken}` } },
+  );
+
+  if (!response.ok) {
+    await throwApiError(response, "Failed to update member role");
+  }
+}
