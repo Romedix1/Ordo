@@ -23,7 +23,7 @@ export const AppTooltip = ({
         <Tooltip.Trigger
           aria-label={label}
           className={cn(
-            "outline-none cursor-pointer duration-200 ring-offset-1 ring-offset-none focus-visible:ring-[3px]  focus-visible:ring-ring/50 rounded-full",
+            "outline-none cursor-pointer duration-200 ring-offset-1 ring-offset-none focus-visible:ring-[3px] focus-visible:ring-ring/50 rounded-full",
             "data-popup-open:ring-2 data-popup-open:ring-primary data-popup-open:ring-offset-background data-popup-open:ring-offset-2",
             className,
           )}

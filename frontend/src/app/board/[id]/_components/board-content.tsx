@@ -2,7 +2,11 @@
 
 import { getFilterOptions } from "@/app/board/[id]/_components/filter-modal/get-filter-options";
 import { BoardHeader } from "@/app/board/[id]/_components/board-header";
-import { getBoardDetails } from "@/lib/board-actions";
+import {
+  getBoardDetails,
+  updateBoard,
+  UpdateBoardRequest,
+} from "@/lib/board-actions";
 import { useAuth } from "@/providers";
 import { BoardDetails, BoardRole, PendingInvites } from "@/types/boards";
 import { useEffect, useState } from "react";
@@ -93,6 +97,14 @@ export const BoardContent = ({ id }: BoardContentProps) => {
         },
     );
 
+  const handleBoardUpdate = async (data: UpdateBoardRequest) => {
+    if (!accessToken) return;
+
+    await updateBoard(accessToken, board.id, data);
+
+    setBoard((current) => current && { ...current, ...data });
+  };
+
   return (
     <>
       <BoardHeader
@@ -110,6 +122,7 @@ export const BoardContent = ({ id }: BoardContentProps) => {
         onMemberRoleChanged={updateMemberRole}
         onInviteAdded={addInvite}
         onInviteCancelled={removeInvite}
+        onBoardUpdate={handleBoardUpdate}
       />
     </>
   );

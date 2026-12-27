@@ -109,5 +109,6 @@ app.MapCancelInvite();
 app.MapResendInvite();
 app.MapDeleteMember();
 app.MapUpdateMemberRole();
+app.MapUpdateBoard();
 
 app.Run();
