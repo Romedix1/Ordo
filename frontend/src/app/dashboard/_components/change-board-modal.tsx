@@ -18,7 +18,7 @@ export const changeBoardDialog = Drawer.createHandle<ChangeBoardPayload>();
 
 interface ChangeBoardPayload {
   id: string;
-  title: string;
+  name: string;
   description: string | null;
   color: number;
 }
@@ -53,7 +53,7 @@ const BoardForm = ({ board }: { board?: ChangeBoardPayload }) => {
     resolver: zodResolver(CreateBoardSchema),
     mode: "onTouched",
     defaultValues: {
-      title: board?.title ?? "",
+      name: board?.name ?? "",
       description: board?.description ?? "",
       color: board?.color.toString() ?? options[0].value,
     },
@@ -103,11 +103,11 @@ const BoardForm = ({ board }: { board?: ChangeBoardPayload }) => {
 
       <form onSubmit={onSubmit} className="flex flex-col gap-4 sm:gap-5">
         <Input
-          {...register("title")}
+          {...register("name")}
           label="Name"
           id="name"
           placeholder="e.g. Project workflow"
-          error={errors.title?.message}
+          error={errors.name?.message}
           required
         />
 

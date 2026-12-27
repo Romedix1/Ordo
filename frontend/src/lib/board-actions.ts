@@ -1,6 +1,6 @@
 import { API_URL, throwApiError } from "@/lib/auth";
 import { CreateBoardValues } from "@/schemas/create-board";
-import { BoardDetails, BoardRole } from "@/types/boards";
+import { AccentColor, BoardDetails, BoardRole } from "@/types/boards";
 
 export async function createBoard(
   data: CreateBoardValues,
@@ -101,5 +101,30 @@ export async function updateMemberRole(
 
   if (!response.ok) {
     await throwApiError(response, "Failed to update member role");
+  }
+}
+
+export interface UpdateBoardRequest {
+  name?: string;
+  description?: string;
+  color?: AccentColor;
+}
+
+export async function updateBoard(
+  accessToken: string,
+  boardId: string,
+  data: UpdateBoardRequest,
+) {
+  const response = await fetch(`${API_URL}/boards/${boardId}`, {
+    method: "PATCH",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  if (!response.ok) {
+    await throwApiError(response, "Failed to update board");
   }
 }

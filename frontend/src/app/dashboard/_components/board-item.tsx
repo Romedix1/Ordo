@@ -71,7 +71,7 @@ export const BoardItem = ({
                       e.preventDefault();
                       changeBoardDialog.openWithPayload({
                         id,
-                        title: name,
+                        name,
                         description,
                         color,
                       });

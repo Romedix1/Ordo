@@ -24,7 +24,7 @@ export const BoardAvatar = ({
   return (
     <div
       className={cn(
-        "rounded-lg flex items-center justify-center font-semibold select-none",
+        "rounded-lg flex items-center justify-center font-semibold select-none shrink-0",
         colorStyles,
         sizes[size],
       )}
