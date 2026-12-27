@@ -12,6 +12,7 @@ public static class RateLimitPolicies
     public const string CreateBoard = "CreateBoard";
     public const string SendInvite = "SendInvite";
     public const string UpdateMemberRole = "UpdateMemberRole";
+    public const string UpdateBoard = "UpdateBoard";
 }
 
 public static class RateLimitingExtenstions
@@ -27,6 +28,7 @@ public static class RateLimitingExtenstions
             options.AddPerIpPolicy(RateLimitPolicies.CreateBoard, permitLimit: 5);
             options.AddPerIpPolicy(RateLimitPolicies.SendInvite, permitLimit: 5);
             options.AddPerIpPolicy(RateLimitPolicies.UpdateMemberRole, permitLimit: 5);
+            options.AddPerIpPolicy(RateLimitPolicies.UpdateBoard, permitLimit: 10);
 
             options.OnRejected = async (context, token) =>
             {

@@ -6,9 +6,8 @@ using Ordo.Api.Entities;
 
 namespace Ordo.Api.Endpoints.Boards;
 
-public record CreateBoardRequest(string Title, string? Description, string? Color);
+public record CreateBoardRequest(string Name, string? Description, string? Color);
 
-// TODO: ADD RATELIMIT
 public static class CreateBoard
 {
     private const int MaxBoardsPerUser = 10;
@@ -37,19 +36,19 @@ public static class CreateBoard
             return Results.Unauthorized();
         }
 
-        if (string.IsNullOrWhiteSpace(request.Title))
+        if (string.IsNullOrWhiteSpace(request.Name))
         {
             return Results.ValidationProblem(
-                new Dictionary<string, string[]> { ["title"] = ["Title is required"] }
+                new Dictionary<string, string[]> { ["name"] = ["Name is required"] }
             );
         }
 
-        var trimmedTitle = request.Title.Trim();
+        var trimmedName = request.Name.Trim();
 
-        if (trimmedTitle.Length > 100)
+        if (trimmedName.Length > 128)
         {
             return Results.ValidationProblem(
-                new Dictionary<string, string[]> { ["title"] = ["Title is too long"] }
+                new Dictionary<string, string[]> { ["name"] = ["Name is too long"] }
             );
         }
 
@@ -57,7 +56,7 @@ public static class CreateBoard
             ? null
             : request.Description.Trim();
 
-        if (trimmedDescription?.Length > 100)
+        if (trimmedDescription?.Length > 2048)
         {
             return Results.ValidationProblem(
                 new Dictionary<string, string[]> { ["description"] = ["Description is too long"] }
@@ -92,7 +91,7 @@ public static class CreateBoard
         var board = new Board
         {
             Id = Guid.NewGuid(),
-            Name = trimmedTitle,
+            Name = trimmedName,
             Description = trimmedDescription,
             Color = color,
             CreatedAt = DateTime.UtcNow,
