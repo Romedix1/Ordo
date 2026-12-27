@@ -56,6 +56,7 @@ public class AppDbContext : DbContext
         {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Name).HasMaxLength(128);
+            entity.Property(e => e.Description).HasMaxLength(2048);
         });
 
         modelBuilder.Entity<BoardMember>(entity =>
