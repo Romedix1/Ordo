@@ -1,44 +1,53 @@
 "use client";
 
-import { Modal } from "@/app/_components/shared/modal";
 import { Button } from "@/app/_components/ui";
-import { BoardMember, BoardRole, PendingInvites } from "@/types/boards";
+import { FilterContent } from "@/app/board/[id]/_components/filter-modal/filter-content";
+import { FilterTrigger } from "@/app/board/[id]/_components/filter-modal/filter-trigger";
+import { FilterOptions } from "@/app/board/[id]/_components/filter-modal/types";
+import { useFilterParams } from "@/app/board/[id]/_components/filter-modal/use-filter-params";
 import { Popover } from "@base-ui/react";
-import { Filter } from "lucide-react";
+import { useCloseOnBreakpoint } from "@/hooks/useCloseOnBreakpoint";
+import { useState } from "react";
 
-export interface BoardMemberWithEmail extends BoardMember {
-  email: string;
+interface FilterPopoverProps {
+  filters: FilterOptions;
 }
 
-interface FilterCardsPayload {
-  id: string;
-  title: string;
-  color: number;
-  members: BoardMemberWithEmail[];
-  invites: PendingInvites[];
-}
+export const FilterPopover = ({ filters }: FilterPopoverProps) => {
+  const { clearAll } = useFilterParams();
 
-export const FilterBoardModal = Popover.createHandle<FilterCardsPayload>();
+  const [open, setOpen] = useState(false);
 
-interface FilterModalProps {
-  onMemberRemoved: (memberId: string) => void;
-  onMemberRoleChanged: (memberId: string, role: BoardRole) => void;
-}
+  useCloseOnBreakpoint(setOpen, "mobile");
 
-export const FilterPopover = () => {
   return (
-    <Popover.Root>
-      <Popover.Trigger
-        render={<Button variant="secondary" className="px-2" />}
-        aria-label="Filters"
-      >
-        <Filter className="w-5 h-5" />{" "}
-        <span className="hidden md:block">Filters</span>
-      </Popover.Trigger>
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger render={<FilterTrigger />} />
 
       <Popover.Portal>
-        <Popover.Positioner>
-          <Popover.Popup></Popover.Popup>
+        <Popover.Positioner
+          side="bottom"
+          align="end"
+          sideOffset={10}
+          className="z-60"
+        >
+          <Popover.Popup className="w-70 max-h-84 overflow-y-auto py-3 bg-card border-border border flex flex-col gap-2 rounded-xl">
+            <div className="flex justify-between px-4">
+              <Popover.Title className="text-sm font-semibold">
+                Filters
+              </Popover.Title>
+
+              <Button
+                variant="link"
+                onClick={clearAll}
+                className="text-sm font-medium"
+              >
+                Clear all
+              </Button>
+            </div>
+
+            <FilterContent filters={filters} />
+          </Popover.Popup>
         </Popover.Positioner>
       </Popover.Portal>
     </Popover.Root>

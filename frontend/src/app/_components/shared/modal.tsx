@@ -7,16 +7,25 @@ import { ReactElement, ReactNode } from "react";
 interface ModalProps<Payload> {
   handle?: Drawer.Handle<Payload>;
   trigger?: ReactElement;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   children: (payload: Payload | undefined) => ReactNode;
 }
 
 export const Modal = <Payload,>({
   trigger,
   handle,
+  open,
+  onOpenChange,
   children,
 }: ModalProps<Payload>) => {
   return (
-    <Drawer.Root swipeDirection="down" handle={handle}>
+    <Drawer.Root
+      swipeDirection="down"
+      handle={handle}
+      open={open}
+      onOpenChange={(open) => onOpenChange?.(open)}
+    >
       {({ payload }) => (
         <>
           {trigger && <Drawer.Trigger render={trigger} />}

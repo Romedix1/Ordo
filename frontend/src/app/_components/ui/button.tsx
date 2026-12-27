@@ -13,6 +13,7 @@ export const buttonVariants = cva(
           "bg-transparent text-muted-foreground hover:bg-secondary/80 hover:text-foreground",
         destructive:
           "bg-destructive text-primary-foreground hover:bg-destructive/80",
+        link: "p-0 px-1 text-xs rounded-md text-primary underline-offset-4 enabled:hover:underline enabled:hover:text-primary/90 disabled:opacity-100 disabled:text-zinc-500",
       },
     },
     defaultVariants: {

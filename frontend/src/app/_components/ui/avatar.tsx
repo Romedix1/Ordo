@@ -1,12 +1,12 @@
 import { colorVariants } from "@/constants";
-import { BoardRole } from "@/types/boards";
+import { AccentColor, BoardRole } from "@/types/boards";
 import { AppTooltip } from "@/app/_components/ui/app-tooltip";
 import { cn } from "cn";
 import Image from "next/image";
 
 interface AvatarUser {
   name: string;
-  avatarColor: number;
+  avatarColor: AccentColor;
   role?: number;
   avatarUrl?: string | null;
 }
@@ -33,8 +33,8 @@ const getInitials = (name: string) => {
 };
 
 export const Avatar = ({ user, className, tooltip = false }: AvatarProps) => {
-  const colors = Object.values(colorVariants);
-  const color = colors[user.avatarColor] ?? colors[0];
+  const color =
+    colorVariants[user.avatarColor] ?? colorVariants[AccentColor.Indigo];
 
   const avatar = user.avatarUrl ? (
     <Image

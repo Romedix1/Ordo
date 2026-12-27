@@ -1,7 +1,8 @@
 import { BoardAvatar } from "@/app/_components/shared/board-avatar";
 import { Button } from "@/app/_components/ui";
 import { AvatarGroup } from "@/app/_components/ui/avatarGroup";
-import { FilterPopover } from "@/app/board/[id]/_components/filter-modal/filter-popover";
+import { Filters } from "@/app/board/[id]/_components/filter-modal/filters";
+import { FilterOptions } from "@/app/board/[id]/_components/filter-modal/types";
 import { ShareModal } from "@/app/board/[id]/_components/share-modal/share-modal";
 import {
   BoardMemberWithEmail,
@@ -22,6 +23,7 @@ interface BoardHeaderProps {
   cardCount: number;
   pendingInvites: PendingInvites[];
   users: BoardMemberWithEmail[];
+  filterOptions: FilterOptions;
   onMemberRemoved: (memberId: string) => void;
   onMemberRoleChanged: (memberId: string, role: BoardRole) => void;
   onInviteAdded: (invite: PendingInvites) => void;
@@ -38,6 +40,7 @@ export const BoardHeader = ({
   cardCount,
   pendingInvites,
   users,
+  filterOptions,
   onMemberRemoved,
   onMemberRoleChanged,
   onInviteAdded,
@@ -78,7 +81,8 @@ export const BoardHeader = ({
         <AvatarGroup users={users} tooltip={true} />
 
         <div className="flex gap-2">
-          <FilterPopover />
+          <Filters filters={filterOptions} />
+
           {userRole === BoardRole.Owner && (
             <ShareModal
               board={{

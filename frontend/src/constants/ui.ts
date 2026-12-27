@@ -1,3 +1,5 @@
+import { AccentColor } from "@/types/boards";
+
 export type BadgeColors =
   | "indigo"
   | "amber"
@@ -6,13 +8,13 @@ export type BadgeColors =
   | "sky"
   | "violet";
 
-export const colorVariants: Record<BadgeColors, string> = {
-  indigo: "bg-label-indigo text-label-indigo-foreground",
-  amber: "bg-label-amber text-label-amber-foreground",
-  red: "bg-label-red text-label-red-foreground",
-  green: "bg-label-green text-label-green-foreground",
-  sky: "bg-label-sky text-label-sky-foreground",
-  violet: "bg-label-violet text-label-violet-foreground",
+export const colorVariants: Record<AccentColor, string> = {
+  [AccentColor.Indigo]: "bg-label-indigo text-label-indigo-foreground",
+  [AccentColor.Amber]: "bg-label-amber text-label-amber-foreground",
+  [AccentColor.Red]: "bg-label-red text-label-red-foreground",
+  [AccentColor.Green]: "bg-label-green text-label-green-foreground",
+  [AccentColor.Sky]: "bg-label-sky text-label-sky-foreground",
+  [AccentColor.Violet]: "bg-label-violet text-label-violet-foreground",
 };
 
 export const colorHEX: Record<BadgeColors, string> = {

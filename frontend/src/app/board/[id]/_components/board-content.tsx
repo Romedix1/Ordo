@@ -1,6 +1,6 @@
 "use client";
 
-import { AddColumn } from "@/app/_components/shared/add-column";
+import { getFilterOptions } from "@/app/board/[id]/_components/filter-modal/get-filter-options";
 import { BoardHeader } from "@/app/board/[id]/_components/board-header";
 import { getBoardDetails } from "@/lib/board-actions";
 import { useAuth } from "@/providers";
@@ -104,6 +104,7 @@ export const BoardContent = ({ id }: BoardContentProps) => {
         columnCount={columnCount}
         cardCount={cardCount}
         users={board.members}
+        filterOptions={getFilterOptions(board)}
         pendingInvites={board.pendingInvites}
         onMemberRemoved={updateMembers}
         onMemberRoleChanged={updateMemberRole}

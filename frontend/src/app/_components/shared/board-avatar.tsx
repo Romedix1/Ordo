@@ -1,9 +1,10 @@
 import { colorVariants } from "@/constants";
+import { AccentColor } from "@/types/boards";
 import { cn } from "cn";
 
 export interface BoardAvatarProps {
   name: string;
-  color: number;
+  color: AccentColor;
   size?: keyof typeof sizes;
 }
 
@@ -18,7 +19,7 @@ export const BoardAvatar = ({
   color,
   size = "default",
 }: BoardAvatarProps) => {
-  const colorStyles = Object.values(colorVariants)[color];
+  const colorStyles = colorVariants[color];
 
   return (
     <div
