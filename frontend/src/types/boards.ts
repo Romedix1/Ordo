@@ -31,6 +31,10 @@ export interface BoardMember extends UserSummary {
   role: BoardRole;
 }
 
+export interface BoardMemberWithEmail extends BoardMember {
+  email: string;
+}
+
 export interface BoardSummary {
   id: string;
   name: string;
@@ -86,7 +90,7 @@ export interface BoardDetails {
   name: string;
   description: string | null;
   color: AccentColor;
-  members: BoardMember[];
+  members: BoardMemberWithEmail[];
   columns: Column[];
   pendingInvites: PendingInvites[];
 }

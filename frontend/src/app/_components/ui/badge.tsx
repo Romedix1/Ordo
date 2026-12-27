@@ -1,14 +1,15 @@
-import { BadgeColors, colorVariants } from "@/constants";
+import { colorVariants } from "@/constants";
+import { AccentColor } from "@/types/boards";
 import { cn } from "cn";
 import { ReactNode } from "react";
 
 interface BadgeProps {
   id: string;
   text: ReactNode;
-  color?: BadgeColors;
+  color?: AccentColor;
 }
 
-export const Badge = ({ id, color = "indigo", text }: BadgeProps) => {
+export const Badge = ({ color = AccentColor.Indigo, text }: BadgeProps) => {
   return (
     <div
       className={cn(

@@ -1,10 +1,10 @@
 "use client";
 
-import { AddColumn } from "@/app/_components/shared/add-column";
+import { getFilterOptions } from "@/app/board/[id]/_components/filter-modal/get-filter-options";
 import { BoardHeader } from "@/app/board/[id]/_components/board-header";
 import { getBoardDetails } from "@/lib/board-actions";
 import { useAuth } from "@/providers";
-import { BoardDetails, BoardRole } from "@/types/boards";
+import { BoardDetails, BoardRole, PendingInvites } from "@/types/boards";
 import { useEffect, useState } from "react";
 
 interface BoardContentProps {
@@ -73,6 +73,26 @@ export const BoardContent = ({ id }: BoardContentProps) => {
         },
     );
 
+  const addInvite = (invite: PendingInvites) =>
+    setBoard(
+      (current) =>
+        current && {
+          ...current,
+          pendingInvites: [invite, ...current.pendingInvites],
+        },
+    );
+
+  const removeInvite = (inviteId: string) =>
+    setBoard(
+      (current) =>
+        current && {
+          ...current,
+          pendingInvites: current.pendingInvites.filter(
+            (invite) => invite.id !== inviteId,
+          ),
+        },
+    );
+
   return (
     <>
       <BoardHeader
@@ -84,9 +104,12 @@ export const BoardContent = ({ id }: BoardContentProps) => {
         columnCount={columnCount}
         cardCount={cardCount}
         users={board.members}
+        filterOptions={getFilterOptions(board)}
         pendingInvites={board.pendingInvites}
         onMemberRemoved={updateMembers}
         onMemberRoleChanged={updateMemberRole}
+        onInviteAdded={addInvite}
+        onInviteCancelled={removeInvite}
       />
     </>
   );

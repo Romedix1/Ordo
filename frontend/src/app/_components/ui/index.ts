@@ -9,3 +9,4 @@ export * from "./card-container";
 export * from "./error-box";
 export * from "./success-box";
 export * from "./skeleton";
+export * from "./checkbox";

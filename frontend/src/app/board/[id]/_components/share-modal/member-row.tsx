@@ -3,8 +3,7 @@ import {
   InviteRole,
   RoleSelect,
 } from "@/app/board/[id]/_components/share-modal/role-input";
-import { BoardMemberWithEmail } from "@/app/board/[id]/_components/share-modal/share-modal";
-import { BoardRole } from "@/types/boards";
+import { BoardMemberWithEmail, BoardRole } from "@/types/boards";
 import { cn } from "cn";
 import { useState } from "react";
 

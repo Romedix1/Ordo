@@ -2,7 +2,6 @@
 
 import { Button } from "@/app/_components/ui";
 import { Spinner } from "@/app/_components/ui/spinner";
-import { cn } from "cn";
 import { Check, Clock, X } from "lucide-react";
 
 interface PendingInviteContentProps {
@@ -43,18 +42,14 @@ export const PendingInviteContent = ({
       );
     }
     return (
-      <button
+      <Button
+        variant="link"
+        className="-ml-1"
         disabled={isCountdownRunning}
         onClick={onResend}
-        type="button"
-        className={cn(
-          "text-xs px-1 -ml-1 font-medium rounded-md duration-200 underline-offset-4 focus-ring text-primary",
-          "enabled:cursor-pointer enabled:hover:underline enabled:hover:text-primary/90",
-          "disabled:text-zinc-500",
-        )}
       >
-        {isCountdownRunning ? `Resend in ${secondsLeft}` : "Resend"}
-      </button>
+        {isCountdownRunning ? `Resend in ${secondsLeft}s` : "Resend"}
+      </Button>
     );
   };
 
